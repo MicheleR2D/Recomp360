@@ -1,0 +1,1065 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import ContactModal from '../components/ContactModal.astro';
+import GuestPassModal from '../components/GuestPassModal.astro';
+
+const base = import.meta.env.BASE_URL;
+
+const pillars = [
+  {
+    word: 'FLOW',
+    text: 'Movimenti continui e fluidi, guidati dal carrello scorrevole del Reformer.',
+    icon: '<path d="M3 12c2.5-4 5-4 7.5 0s5 4 7.5 0"/><path d="M3 17c2.5-4 5-4 7.5 0s5 4 7.5 0" opacity="0.45"/><path d="M3 7c2.5-4 5-4 7.5 0s5 4 7.5 0" opacity="0.45"/>',
+  },
+  {
+    word: 'BREATHE',
+    text: 'Il respiro accompagna ogni esercizio, per lavorare in profondità e sciogliere la tensione.',
+    icon: '<circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="7" opacity="0.55"/><circle cx="12" cy="12" r="10.5" opacity="0.25"/>',
+  },
+  {
+    word: 'CONTROL',
+    text: 'Core attivo, postura allineata e precisione in ogni singolo movimento.',
+    icon: '<circle cx="12" cy="12" r="9"/><line x1="12" y1="3" x2="12" y2="7"/><line x1="12" y1="17" x2="12" y2="21"/><line x1="3" y1="12" x2="7" y2="12"/><line x1="17" y1="12" x2="21" y2="12"/><circle cx="12" cy="12" r="1.5"/>',
+  },
+];
+
+const reformerDays = [
+  { day: 'Lunedì',  slots: [{ time: '19:00', room: 'Sala Rebalance' }] },
+  { day: 'Martedì', slots: [{ time: '09:00' }, { time: '20:00' }] },
+  { day: 'Giovedì', slots: [{ time: '09:00' }, { time: '19:00', room: 'Sala Rebalance' }] },
+  { day: 'Sabato',  slots: [{ time: '12:10' }] },
+];
+
+const steps = [
+  { title: 'PRENOTA', text: 'Lasciaci i tuoi contatti: ti ricontattiamo per fissare la tua prima lezione.' },
+  { title: 'PRIMA LEZIONE', text: 'Sali sul Reformer: il coach ti segue passo dopo passo e regola le molle in base al tuo livello.' },
+  { title: 'LEZIONE IN OMAGGIO', text: 'La seconda lezione è un regalo nostro, da utilizzare entro 7 giorni.' },
+];
+
+const gallery = [
+  { src: 'reformer-gal-1.jpg', alt: 'Coach Recomp360 assiste una cliente durante un esercizio su Reformer nello studio' },
+  { src: 'reformer-gal-2.jpg', alt: 'Lezione di gruppo nello studio Reformer Recomp360 con il neon del logo sullo sfondo' },
+  { src: 'reformer-gal-3.jpg', alt: 'Il coach sorride mentre guida un esercizio su Reformer' },
+  { src: 'reformer-gal-4.jpg', alt: 'Lezione Reformer di gruppo seguita dal coach Recomp360' },
+  { src: 'reformer-gal-5.jpg', alt: 'Allieve sui Reformer durante la lezione, con il coach sullo sfondo' },
+  { src: 'reformer-gal-6.jpg', alt: 'Esercizio su Reformer con cinghie in uno studio con piante e luce calda' },
+  { src: 'reformer-gal-7.jpg', alt: 'Il team di coach Recomp360 nello studio Reformer' },
+];
+
+const arrow = '<line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>';
+---
+
+<Layout
+  title="My Reformer Start — Pilates Reformer Roma Prenestina | Recomp360"
+  description="Scopri il nuovo studio Reformer di Recomp360 a Roma Est, zona Prenestina: 7 postazioni, Pilates su Reformer per tutti i livelli. Acquista una lezione e la seconda è in omaggio."
+  image="/images/og/og-reformer.jpg"
+  canonical="https://www.recomp360.it/my-reformer-start"
+>
+  <Nav />
+
+  <!-- HERO -->
+  <section class="page-hero" id="rf-hero">
+    <div class="page-hero__bg">
+      <img
+        src={`${base}images/reformer/reformer-hero.jpg`}
+        alt="Studio Reformer Recomp360 a Roma Prenestina con allieve e coach durante la lezione di Pilates"
+        class="page-hero__img rf-kenburns"
+        loading="eager"
+        fetchpriority="high"
+      />
+      <div class="page-hero__overlay page-hero__overlay--left"></div>
+      <div class="page-hero__overlay page-hero__overlay--bottom"></div>
+    </div>
+    <div class="page-hero__content">
+      <h1>
+        <span class="m-line m-line--2">MY REFORMER</span>
+        <span class="m-line m-line--3 text-accent">START</span>
+      </h1>
+      <p class="page-hero__sub m-sub">Il nuovo studio accanto alla palestra. Acquista una lezione e la seconda è in omaggio.</p>
+      <div class="hero__ctas m-ctas">
+        <div class="cta-glow-wrap">
+          <button class="btn-primary hero__cta-primary contact-trigger" data-origine="my-reformer-start">
+            2 lezioni al prezzo di 1
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" set:html={arrow}></svg>
+          </button>
+        </div>
+        <a href="#orari" class="btn-outline rf-secondary">Vedi gli orari</a>
+      </div>
+    </div>
+    <div class="page-hero__scroll" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- LO STUDIO -->
+  <section id="studio" class="section">
+    <div class="container">
+      <div class="studio">
+        <div class="studio__text reveal-right">
+          <h2>UN NUOVO <span class="text-accent">STUDIO</span></h2>
+          <div class="divider"></div>
+          <p class="studio__desc">Accanto alla palestra è nato uno spazio dedicato al Pilates su Reformer: sette postazioni, luce calda, piante e il neon Recomp360 a ricordarti perché sei qui. Un ambiente raccolto, pensato per allenarti con calma, concentrazione e controllo.</p>
+          <div class="studio__stats">
+            <div class="stat reveal reveal-delay-1">
+              <span class="stat__num" data-count="7">7</span>
+              <span class="stat__label">Postazioni Reformer</span>
+            </div>
+            <div class="stat reveal reveal-delay-2">
+              <span class="stat__num">1+1</span>
+              <span class="stat__label">Lezione in omaggio</span>
+            </div>
+            <div class="stat reveal reveal-delay-3">
+              <span class="stat__num">ALL</span>
+              <span class="stat__label">Tutti i livelli</span>
+            </div>
+          </div>
+        </div>
+        <div class="frame reveal-left">
+          <div class="studio__img-wrap">
+            <img
+              src={`${base}images/reformer/reformer-studio.jpg`}
+              alt="Lo studio Reformer Recomp360 con il neon del logo e la scritta Flow Breathe Control"
+              class="studio__img parallax"
+              loading="lazy"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- IL REFORMER -->
+  <section class="section section--alt">
+    <div class="container">
+      <div class="about-reformer">
+        <div class="frame frame--alt reveal-left">
+          <div class="about-reformer__img-wrap">
+            <img
+              src={`${base}images/reformer/reformer-coach.jpg`}
+              alt="Il coach Recomp360 spiega l'esercizio alle allieve durante una lezione di Reformer"
+              class="about-reformer__img parallax"
+              loading="lazy"
+            />
+          </div>
+        </div>
+        <div class="about-reformer__text reveal-right">
+          <h2>COS'È IL <span class="text-accent">REFORMER</span></h2>
+          <div class="divider"></div>
+          <p class="about-reformer__desc">Il Reformer è il macchinario del Pilates con carrello scorrevole, molle regolabili e cinghie: la resistenza accompagna e sostiene il movimento, per un allenamento efficace e a basso impatto sulle articolazioni.</p>
+          <p class="about-reformer__desc">Le lezioni sono adatte a tutti i livelli, da chi inizia a chi cerca un lavoro più mirato su core e postura. Intensità media, massima attenzione alla qualità del movimento.</p>
+        </div>
+      </div>
+
+      <div class="pillars">
+        {pillars.map((p, i) => (
+          <div class={`pillar reveal reveal-delay-${i + 1}`}>
+            <div class="pillar__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="28" height="28" set:html={p.icon}></svg>
+            </div>
+            <h4>{p.word}</h4>
+            <p>{p.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- COME INIZIARE -->
+  <section class="section">
+    <div class="container">
+      <div class="start">
+        <div class="start__text">
+          <div class="detail-section-header reveal">
+            <h2>COME <span class="text-accent">INIZIARE</span></h2>
+            <div class="divider anim-divider"></div>
+          </div>
+          <div class="steps">
+            <span class="steps__line" aria-hidden="true"></span>
+            <ol class="steps__list">
+              {steps.map((s, i) => (
+                <li class={`step reveal reveal-delay-${i + 1}`}>
+                  <span class="step__num">0{i + 1}</span>
+                  <div class="step__body">
+                    <h4>{s.title}</h4>
+                    <p>{s.text}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+          <div class="cta-glow-wrap start__cta reveal reveal-delay-4">
+            <button class="btn-primary hero__cta-primary start__btn contact-trigger" data-origine="my-reformer-start">
+              2 lezioni al prezzo di 1
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" set:html={arrow}></svg>
+            </button>
+          </div>
+        </div>
+        <div class="frame reveal-right">
+          <div class="start__img-wrap">
+            <img
+              src={`${base}images/reformer/reformer-steps.jpg`}
+              alt="Il coach Recomp360 spiega un esercizio alle allieve durante una lezione di Reformer"
+              class="start__img parallax"
+              loading="lazy"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="section section--alt">
+    <div class="container">
+      <div class="detail-section-header reveal">
+        <h2>DENTRO LO <span class="text-accent">STUDIO</span></h2>
+        <div class="divider anim-divider"></div>
+        <p class="detail-section-desc">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+      </div>
+      <div class="gallery">
+        {gallery.map((g, i) => (
+          <figure class={`gallery__item gallery__item--${i + 1} reveal`}>
+            <button type="button" class="gallery__btn" data-index={i} aria-label={`Apri foto ${i + 1} di ${gallery.length}`}>
+              <img src={`${base}images/reformer/${g.src}`} alt={g.alt} loading="lazy" />
+              <span class="gallery__zoom" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+              </span>
+            </button>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ORARI -->
+  <section id="orari" class="section">
+    <div class="container">
+      <div class="detail-section-header reveal">
+        <h2>ORARI <span class="text-accent">REFORMER</span></h2>
+        <div class="divider anim-divider"></div>
+        <p class="detail-section-desc">Le lezioni di Reformer della settimana. Prenota con anticipo: le postazioni sono limitate.</p>
+      </div>
+      <div class="days">
+        {reformerDays.map((d, i) => (
+          <div class={`day-card reveal reveal-delay-${(i % 4) + 1}`}>
+            <p class="day-card__day">{d.day}</p>
+            <ul class="day-card__slots">
+              {d.slots.map(s => (
+                <li>
+                  <span class="day-card__time">{s.time}</span>
+                  {s.room && <span class="day-card__room">{s.room}</span>}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+      <p class="days__note">
+        Gli istruttori, gli orari e la tipologia di lezione possono variare durante l'anno per garantire la qualità del servizio.
+      </p>
+      <a href={`${base}corsi#schedule`} class="btn-outline days__link">
+        Vedi tutti gli orari dei corsi
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" set:html={arrow}></svg>
+      </a>
+    </div>
+  </section>
+
+  <!-- OFFERTA -->
+  <section id="offer" class="offer-section">
+    <div class="container offer-section__container">
+      <div class="offer-section__grid">
+        <div class="offer-section__left reveal-left">
+          <h2>MY REFORMER<br />START</h2>
+          <p class="offer-section__desc">Acquista una lezione e la seconda è in omaggio.</p>
+        </div>
+        <div class="offer-section__right reveal-right">
+          <ul class="offer-list">
+            <li class="reveal reveal-delay-1"><span class="check-icon">✓</span> 2 lezioni al prezzo di 1</li>
+            <li class="reveal reveal-delay-2"><span class="check-icon">✓</span> Lezione in omaggio entro 7 giorni</li>
+            <li class="reveal reveal-delay-3"><span class="check-icon">✓</span> Adatta a tutti i livelli</li>
+            <li class="reveal reveal-delay-4"><span class="check-icon">✓</span> Studio da 7 postazioni Reformer</li>
+          </ul>
+          <div class="cta-glow-wrap offer-btn-wrap reveal reveal-delay-4">
+            <button class="btn-primary offer-btn contact-trigger" data-origine="my-reformer-start">
+              2 lezioni al prezzo di 1
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" set:html={arrow}></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA FISSA MOBILE -->
+  <div class="sticky-cta" id="sticky-cta" aria-hidden="true">
+    <button class="btn-primary sticky-cta__btn contact-trigger" data-origine="my-reformer-start" tabindex="-1">2 lezioni al prezzo di 1</button>
+  </div>
+
+  <!-- LIGHTBOX -->
+  <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Galleria foto dello studio Reformer" aria-hidden="true">
+    <button type="button" class="lb__close" aria-label="Chiudi galleria">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+    <button type="button" class="lb__nav lb__nav--prev" aria-label="Foto precedente">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+    </button>
+    <figure class="lb__stage">
+      <img class="lb__img" src="" alt="" />
+      <figcaption class="lb__count"></figcaption>
+    </figure>
+    <button type="button" class="lb__nav lb__nav--next" aria-label="Foto successiva">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+    </button>
+  </div>
+
+  <Footer />
+  <ContactModal />
+  <GuestPassModal />
+</Layout>
+
+<script>
+(function () {
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ── Scroll reveal ── */
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      if (!e.isIntersecting) continue;
+      e.target.classList.add('visible');
+      if (e.target.classList.contains('anim-divider')) e.target.classList.add('drawn');
+      io.unobserve(e.target);
+    }
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .anim-divider, .steps')
+    .forEach(el => io.observe(el));
+
+  /* ── Contatore 0 → N ── */
+  const countIo = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      if (!e.isIntersecting) continue;
+      const el = e.target as HTMLElement;
+      const target = Number(el.dataset.count);
+      countIo.unobserve(el);
+      if (reduced) continue;
+      const start = performance.now();
+      const dur = 1200;
+      const tick = (t: number) => {
+        const p = Math.min((t - start) / dur, 1);
+        el.textContent = String(Math.round(target * (1 - Math.pow(1 - p, 3))));
+        if (p < 1) requestAnimationFrame(tick);
+      };
+      el.textContent = '0';
+      requestAnimationFrame(tick);
+    }
+  }, { threshold: 0.6 });
+  document.querySelectorAll<HTMLElement>('[data-count]').forEach(el => countIo.observe(el));
+
+  /* ── Spotlight sulle card ── */
+  document.querySelectorAll<HTMLElement>('.pillar, .day-card').forEach(card => {
+    card.addEventListener('pointermove', (e) => {
+      const r = card.getBoundingClientRect();
+      card.style.setProperty('--mx', `${e.clientX - r.left}px`);
+      card.style.setProperty('--my', `${e.clientY - r.top}px`);
+    });
+  });
+
+  /* ── Parallax leggero sulle immagini ── */
+  const para = Array.from(document.querySelectorAll<HTMLElement>('.parallax'));
+  if (!reduced && para.length) {
+    let ticking = false;
+    const update = () => {
+      const vh = window.innerHeight;
+      for (const img of para) {
+        const r = img.parentElement!.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > vh) continue;
+        const prog = (r.top + r.height / 2 - vh / 2) / vh;
+        img.style.transform = `translateY(${(prog * -24).toFixed(1)}px) scale(1.08)`;
+      }
+      ticking = false;
+    };
+    window.addEventListener('scroll', () => {
+      if (!ticking) { ticking = true; requestAnimationFrame(update); }
+    }, { passive: true });
+    update();
+  }
+
+  /* ── CTA fissa mobile ── */
+  const sticky = document.getElementById('sticky-cta')!;
+  const stickyBtn = sticky.querySelector('button')!;
+  const hero = document.getElementById('rf-hero')!;
+  const offer = document.getElementById('offer')!;
+  let heroVisible = true, offerVisible = false;
+  const setSticky = () => {
+    const show = !heroVisible && !offerVisible;
+    sticky.classList.toggle('is-visible', show);
+    sticky.setAttribute('aria-hidden', String(!show));
+    stickyBtn.tabIndex = show ? 0 : -1;
+  };
+  new IntersectionObserver(([e]) => { heroVisible = e.isIntersecting; setSticky(); }).observe(hero);
+  new IntersectionObserver(([e]) => { offerVisible = e.isIntersecting; setSticky(); }, { threshold: 0.15 }).observe(offer);
+
+  /* ── Lightbox galleria ── */
+  const lb = document.getElementById('lb')!;
+  const lbImg = lb.querySelector<HTMLImageElement>('.lb__img')!;
+  const lbCount = lb.querySelector<HTMLElement>('.lb__count')!;
+  const closeBtn = lb.querySelector<HTMLButtonElement>('.lb__close')!;
+  const thumbs = Array.from(document.querySelectorAll<HTMLImageElement>('.gallery__btn img'));
+  let idx = 0;
+  let lastFocus: HTMLElement | null = null;
+
+  const show = (i: number) => {
+    idx = (i + thumbs.length) % thumbs.length;
+    lbImg.classList.remove('is-in');
+    lbImg.src = thumbs[idx].currentSrc || thumbs[idx].src;
+    lbImg.alt = thumbs[idx].alt;
+    lbCount.textContent = `${String(idx + 1).padStart(2, '0')} / ${String(thumbs.length).padStart(2, '0')}`;
+    requestAnimationFrame(() => lbImg.classList.add('is-in'));
+  };
+  const open = (i: number) => {
+    lastFocus = document.activeElement as HTMLElement;
+    show(i);
+    lb.classList.add('is-open');
+    lb.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    closeBtn.focus();
+  };
+  const close = () => {
+    lb.classList.remove('is-open');
+    lb.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+    lastFocus?.focus();
+  };
+
+  document.querySelectorAll<HTMLButtonElement>('.gallery__btn').forEach(btn =>
+    btn.addEventListener('click', () => open(Number(btn.dataset.index)))
+  );
+  closeBtn.addEventListener('click', close);
+  lb.querySelector('.lb__nav--prev')!.addEventListener('click', () => show(idx - 1));
+  lb.querySelector('.lb__nav--next')!.addEventListener('click', () => show(idx + 1));
+  lb.addEventListener('click', (e) => {
+    if (e.target === lb || (e.target as HTMLElement).classList.contains('lb__stage')) close();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (!lb.classList.contains('is-open')) return;
+    if (e.key === 'Escape') close();
+    if (e.key === 'ArrowLeft') show(idx - 1);
+    if (e.key === 'ArrowRight') show(idx + 1);
+  });
+  let touchX = 0;
+  lb.addEventListener('touchstart', (e) => { touchX = e.touches[0].clientX; }, { passive: true });
+  lb.addEventListener('touchend', (e) => {
+    const dx = e.changedTouches[0].clientX - touchX;
+    if (Math.abs(dx) > 50) show(idx + (dx < 0 ? 1 : -1));
+  });
+})();
+</script>
+
+<style>
+.text-accent { color: var(--accent); }
+
+.page-hero__img { object-position: center 40%; }
+.page-hero__content h1 {
+  font-size: clamp(26px, 3.4vw, 56px);
+  line-height: 1.05;
+  margin-bottom: 20px;
+}
+.page-hero__content h1 .m-line { display: block; }
+.page-hero__sub { color: var(--white); }
+
+/* Pulsante secondario dell'hero: più compatto del principale */
+.hero__ctas .rf-secondary {
+  padding: 11px 24px;
+  font-size: 16px;
+  border-width: 1.5px;
+}
+
+/* ── HERO: Ken Burns ───────────────────────────────────────────────────────── */
+@keyframes kenburns {
+  from { transform: scale(1.12); }
+  to   { transform: scale(1); }
+}
+.rf-kenburns { animation: kenburns 14s cubic-bezier(0.16,1,0.3,1) both; }
+
+/* ── HERO ENTRANCE ─────────────────────────────────────────────────────────── */
+@keyframes heroFadeUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes heroFadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+.m-line    { display: inline-block; }
+.m-line--2 { animation: heroFadeUp 0.9s cubic-bezier(0.16,1,0.3,1) 0.5s both; }
+.m-line--3 { animation: heroFadeUp 0.9s cubic-bezier(0.16,1,0.3,1) 0.7s both; }
+.m-sub     { animation: heroFadeUp 0.8s cubic-bezier(0.16,1,0.3,1) 0.9s both; }
+.m-ctas    { animation: heroFadeIn  0.8s ease 1.1s both; }
+
+/* ── SCROLL REVEAL ─────────────────────────────────────────────────────────── */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.7s cubic-bezier(0.16,1,0.3,1), transform 0.7s cubic-bezier(0.16,1,0.3,1);
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal-delay-1 { transition-delay: 0.10s; }
+.reveal-delay-2 { transition-delay: 0.22s; }
+.reveal-delay-3 { transition-delay: 0.34s; }
+.reveal-delay-4 { transition-delay: 0.46s; }
+.reveal-left {
+  opacity: 0;
+  transform: translateX(-48px);
+  transition: opacity 0.8s cubic-bezier(0.16,1,0.3,1), transform 0.8s cubic-bezier(0.16,1,0.3,1);
+}
+.reveal-left.visible { opacity: 1; transform: translateX(0); }
+.reveal-right {
+  opacity: 0;
+  transform: translateX(48px);
+  transition: opacity 0.8s cubic-bezier(0.16,1,0.3,1), transform 0.8s cubic-bezier(0.16,1,0.3,1);
+}
+.reveal-right.visible { opacity: 1; transform: translateX(0); }
+.anim-divider { width: 0; transition: width 0.6s cubic-bezier(0.16,1,0.3,1) 0.2s; }
+.anim-divider.drawn { width: 48px; }
+
+.detail-section-header { margin-bottom: 40px; }
+.detail-section-desc {
+  margin-top: 20px;
+  font-size: 18px;
+  color: var(--white);
+  max-width: 640px;
+  line-height: 1.7;
+}
+
+/* ── CORNICE CON ANGOLI NEON ───────────────────────────────────────────────── */
+.frame { position: relative; }
+.frame::before,
+.frame::after {
+  content: '';
+  position: absolute;
+  width: 56px; height: 56px;
+  border: 2px solid var(--accent);
+  pointer-events: none;
+  z-index: 2;
+  filter: drop-shadow(0 0 6px rgba(229,51,50,0.6));
+}
+.frame::before { top: -10px; left: -10px; border-right: 0; border-bottom: 0; }
+.frame::after  { bottom: -10px; right: -10px; border-left: 0; border-top: 0; }
+.frame--alt::before { left: auto; right: -10px; border-right: 2px solid var(--accent); border-left: 0; }
+.frame--alt::after  { right: auto; left: -10px; border-left: 2px solid var(--accent); border-right: 0; }
+
+/* ── LO STUDIO ─────────────────────────────────────────────────────────────── */
+.studio {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 64px;
+  align-items: center;
+}
+.studio__desc {
+  margin-top: 24px;
+  font-size: 18px;
+  color: var(--white);
+  line-height: 1.7;
+  max-width: 520px;
+}
+.studio__stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 36px;
+  max-width: 520px;
+}
+.stat {
+  background: linear-gradient(180deg, rgba(255,255,255,0.03), transparent), var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 18px 14px;
+  text-align: center;
+  transition: border-color .25s, transform .25s;
+}
+.stat:hover { border-color: var(--accent); transform: translateY(-3px); }
+.stat__num {
+  display: block;
+  font-family: var(--font-head);
+  font-size: clamp(22px, 2.4vw, 32px);
+  color: var(--accent);
+  line-height: 1.1;
+  margin-bottom: 8px;
+  text-shadow: 0 0 18px rgba(229,51,50,0.35);
+}
+.stat__label {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--white);
+  line-height: 1.35;
+}
+.studio__img-wrap,
+.about-reformer__img-wrap {
+  overflow: hidden;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  box-shadow: 0 40px 90px -30px rgba(229,51,50,0.35);
+}
+.studio__img,
+.about-reformer__img {
+  width: 100%;
+  display: block;
+  object-fit: cover;
+  transform: scale(1.08);
+  will-change: transform;
+}
+.studio__img { aspect-ratio: 16 / 10; }
+
+/* ── IL REFORMER ───────────────────────────────────────────────────────────── */
+.about-reformer {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  align-items: center;
+  margin-bottom: 56px;
+}
+.about-reformer__img { aspect-ratio: 4 / 3; }
+.about-reformer__desc {
+  margin-top: 20px;
+  font-size: 18px;
+  color: var(--white);
+  line-height: 1.7;
+  max-width: 540px;
+}
+.about-reformer__desc:first-of-type { margin-top: 24px; }
+
+/* ── SPOTLIGHT (pillars + giorni) ──────────────────────────────────────────── */
+.pillar, .day-card { position: relative; overflow: hidden; isolation: isolate; }
+.pillar::before, .day-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 0%), rgba(229,51,50,0.16), transparent 65%);
+  opacity: 0;
+  transition: opacity .3s ease;
+}
+.pillar:hover::before, .day-card:hover::before { opacity: 1; }
+
+.pillars {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+.pillar {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 32px 24px 28px;
+  text-align: center;
+  transition: border-color .25s, box-shadow .25s, transform .25s;
+}
+.pillar:hover {
+  border-color: var(--accent);
+  box-shadow: 0 16px 40px rgba(229,51,50,0.10);
+  transform: translateY(-4px);
+}
+.pillar__icon {
+  width: 64px; height: 64px;
+  border-radius: 50%;
+  background: var(--accent-dim);
+  border: 2px solid var(--accent);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--accent);
+  margin: 0 auto 24px;
+  box-shadow: 0 0 24px rgba(229,51,50,0.25);
+}
+.pillar h4 { margin-bottom: 12px; color: var(--accent); }
+.pillar p  { font-size: 18px; color: var(--white); line-height: 1.6; max-width: none; }
+
+/* ── GALLERY ───────────────────────────────────────────────────────────────── */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: 230px;
+  gap: 14px;
+}
+.gallery__item {
+  margin: 0;
+  overflow: hidden;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  transition: border-color .25s;
+}
+.gallery__item:hover { border-color: var(--accent); }
+.gallery__btn {
+  position: relative;
+  display: block;
+  width: 100%; height: 100%;
+  padding: 0; border: 0;
+  background: none;
+  cursor: zoom-in;
+}
+.gallery__btn img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s cubic-bezier(0.16,1,0.3,1);
+}
+.gallery__btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(10,10,10,0.55), transparent 55%);
+  opacity: 0;
+  transition: opacity .35s ease;
+}
+.gallery__zoom {
+  position: absolute;
+  right: 14px; bottom: 14px;
+  z-index: 1;
+  width: 38px; height: 38px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--white);
+  opacity: 0;
+  transform: translateY(8px) scale(0.9);
+  transition: opacity .3s ease, transform .3s cubic-bezier(0.16,1,0.3,1);
+}
+.gallery__btn:hover img,
+.gallery__btn:focus-visible img { transform: scale(1.06); }
+.gallery__btn:hover::after,
+.gallery__btn:focus-visible::after { opacity: 1; }
+.gallery__btn:hover .gallery__zoom,
+.gallery__btn:focus-visible .gallery__zoom { opacity: 1; transform: none; }
+.gallery__btn:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.gallery__item--1 { grid-column: 1; grid-row: 1 / span 2; }
+.gallery__item--2 { grid-column: 2 / span 2; grid-row: 1; }
+.gallery__item--3 { grid-column: 4; grid-row: 1; }
+.gallery__item--4 { grid-column: 2; grid-row: 2; }
+.gallery__item--5 { grid-column: 3 / span 2; grid-row: 2; }
+.gallery__item--6 { grid-column: 1 / span 2; grid-row: 3; }
+.gallery__item--7 { grid-column: 3 / span 2; grid-row: 3; }
+
+/* ── LIGHTBOX ──────────────────────────────────────────────────────────────── */
+.lb {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 64px 24px;
+  background: rgba(5,5,5,0.94);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .3s ease, visibility 0s linear .3s;
+}
+.lb.is-open { opacity: 1; visibility: visible; transition: opacity .3s ease; }
+.lb__stage {
+  margin: 0;
+  flex: 1;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  min-width: 0;
+}
+.lb__img {
+  max-width: 100%;
+  max-height: calc(100% - 40px);
+  object-fit: contain;
+  border: 1px solid var(--border);
+  box-shadow: 0 40px 120px -20px rgba(229,51,50,0.3);
+  opacity: 0;
+  transform: scale(0.97);
+  transition: opacity .35s ease, transform .45s cubic-bezier(0.16,1,0.3,1);
+}
+.lb__img.is-in { opacity: 1; transform: none; }
+.lb__count {
+  font-family: var(--font-head);
+  font-size: 14px;
+  letter-spacing: 3px;
+  color: var(--text-muted);
+}
+.lb__close,
+.lb__nav {
+  flex-shrink: 0;
+  width: 48px; height: 48px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.2);
+  background: rgba(255,255,255,0.04);
+  color: var(--white);
+  cursor: pointer;
+  transition: background .2s, border-color .2s;
+}
+.lb__close:hover, .lb__nav:hover { background: var(--accent); border-color: var(--accent); }
+.lb__close { position: absolute; top: 20px; right: 20px; }
+
+/* ── ORARI ─────────────────────────────────────────────────────────────────── */
+.days {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+.day-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-top: 2px solid var(--accent);
+  border-radius: 4px;
+  padding: 24px 22px 26px;
+  transition: transform .25s, box-shadow .25s;
+}
+.day-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(229,51,50,0.10); }
+.day-card__day {
+  font-family: var(--font-head);
+  font-size: 22px;
+  color: var(--accent);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin: 0 0 20px;
+}
+.day-card__slots { display: flex; flex-direction: column; gap: 12px; list-style: none; padding: 0; margin: 0; }
+.day-card__slots li { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.day-card__time {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--white);
+  letter-spacing: 0.5px;
+}
+.day-card__room {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--accent);
+  background: var(--accent-dim);
+  padding: 2px 8px;
+  border-radius: 2px;
+}
+.days__note {
+  margin-top: 24px;
+  font-size: 14px;
+  color: var(--white);
+  font-style: italic;
+  max-width: 100%;
+}
+.days__link {
+  margin-top: 28px;
+  padding: 14px 32px;
+  font-size: 18px;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+}
+.days__link svg { width: 18px; height: 18px; transition: transform .25s ease; }
+.days__link:hover svg { transform: translateX(4px); }
+
+/* ── COME INIZIARE ─────────────────────────────────────────────────────────── */
+.start {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  align-items: center;
+}
+.start .detail-section-header { margin-bottom: 40px; }
+.start__cta { margin-top: 44px; }
+.start__btn { padding: 16px 36px; font-size: 20px; white-space: nowrap; }
+.start__img-wrap {
+  overflow: hidden;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  box-shadow: 0 40px 90px -30px rgba(229,51,50,0.35);
+}
+.start__img {
+  width: 100%;
+  display: block;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: 62% center;
+  transform: scale(1.08);
+  will-change: transform;
+}
+.steps { position: relative; }
+.steps__list {
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.steps__line {
+  position: absolute;
+  top: 28px;
+  bottom: 28px;
+  left: 27px;
+  width: 2px;
+  background: linear-gradient(180deg, var(--accent), rgba(229,51,50,0.15));
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 1.4s cubic-bezier(0.16,1,0.3,1) 0.3s;
+}
+.steps.visible .steps__line { transform: scaleY(1); }
+.step {
+  position: relative;
+  display: grid;
+  grid-template-columns: 56px 1fr;
+  column-gap: 24px;
+  align-items: start;
+}
+.step__num {
+  position: relative;
+  z-index: 1;
+  display: flex; align-items: center; justify-content: center;
+  width: 56px; height: 56px;
+  border-radius: 50%;
+  border: 2px solid var(--accent);
+  background: var(--bg);
+  font-family: var(--font-head);
+  font-size: 18px;
+  color: var(--white);
+  box-shadow: 0 0 0 6px var(--bg), 0 0 24px rgba(229,51,50,0.35);
+}
+.step__body { padding-top: 6px; }
+.step h4 { color: var(--accent); margin-bottom: 8px; }
+.step p { font-size: 18px; color: var(--white); line-height: 1.6; max-width: 440px; }
+
+/* ── OFFER ─────────────────────────────────────────────────────────────────── */
+.offer-section { border-top: 1px solid var(--border); overflow: hidden; }
+.offer-section__container { padding-inline: 0; max-width: 100%; }
+.offer-section__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 360px;
+}
+.offer-section__left {
+  position: relative;
+  overflow: hidden;
+  background: var(--accent);
+  padding: 80px 8% 80px 10vw;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+/* "1+1" gigante in filigrana */
+.offer-section__left::after {
+  content: '1+1';
+  position: absolute;
+  right: -2%;
+  bottom: -18%;
+  font-family: var(--font-head);
+  font-size: clamp(140px, 18vw, 300px);
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 2px rgba(255,255,255,0.18);
+  pointer-events: none;
+}
+.offer-section__left h2 { position: relative; color: var(--white); line-height: 1.05; font-size: clamp(22px, 3vw, 38px); }
+.offer-section__desc {
+  position: relative;
+  margin-top: auto !important;
+  padding-top: 32px;
+  font-size: 18px;
+  color: rgba(255,255,255,0.85);
+  line-height: 1.75;
+  max-width: 440px;
+}
+.offer-section__right {
+  background: var(--bg-card);
+  padding: 80px 8%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 36px;
+}
+.offer-list { display: flex; flex-direction: column; gap: 16px; padding: 0; }
+.offer-list li {
+  display: flex; align-items: center; gap: 12px;
+  font-size: 18px; color: var(--white); list-style: none;
+}
+.check-icon { color: var(--accent); font-weight: 700; }
+.offer-btn { position: relative; z-index: 1; background: var(--bg); white-space: nowrap; padding: 16px 36px; font-size: 20px; }
+.offer-btn:hover { background: var(--accent); }
+.offer-btn-wrap { display: inline-block; isolation: isolate; position: relative; margin-top: auto; }
+
+/* ── CTA FISSA MOBILE ──────────────────────────────────────────────────────── */
+.sticky-cta { display: none; }
+@media (max-width: 768px) {
+  .sticky-cta {
+    position: fixed;
+    left: 12px; right: 12px;
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    z-index: 90;
+    display: flex;
+    padding: 8px;
+    border: 1px solid rgba(229,51,50,0.45);
+    border-radius: 6px;
+    background: rgba(18,18,18,0.88);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 16px 40px rgba(0,0,0,0.55);
+    transform: translateY(140%);
+    transition: transform .45s cubic-bezier(0.16,1,0.3,1);
+  }
+  .sticky-cta.is-visible { transform: none; }
+  .sticky-cta__btn { width: 100%; justify-content: center; padding: 14px 16px; font-size: 16px; white-space: nowrap; }
+}
+
+/* ── RESPONSIVE ────────────────────────────────────────────────────────────── */
+@media (max-width: 1024px) {
+  .days { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 900px) {
+  .studio, .about-reformer, .start { grid-template-columns: 1fr; gap: 40px; }
+  .studio .frame { order: -1; }
+  .start__img { aspect-ratio: 16 / 10; object-position: 70% center; }
+  .pillars { grid-template-columns: 1fr; }
+  .offer-section__grid { grid-template-columns: 1fr; }
+  .offer-section__left,
+  .offer-section__right { padding: 60px 24px; }
+  .lb { padding: 72px 12px 96px; }
+  .lb__nav { position: absolute; bottom: 24px; }
+  .lb__nav--prev { left: calc(50% - 64px); }
+  .lb__nav--next { right: calc(50% - 64px); }
+}
+@media (max-width: 768px) {
+  .gallery { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 170px; gap: 10px; }
+  .gallery__item--1 { grid-column: 1; grid-row: 1 / span 2; }
+  .gallery__item--2 { grid-column: 2; grid-row: 1; }
+  .gallery__item--3 { grid-column: 2; grid-row: 2; }
+  .gallery__item--4 { grid-column: 1; grid-row: 3; }
+  .gallery__item--5 { grid-column: 2; grid-row: 3; }
+  .gallery__item--6 { grid-column: 1 / span 2; grid-row: 4; }
+  .gallery__item--7 { grid-column: 1 / span 2; grid-row: 5; }
+  .gallery__zoom { opacity: 1; transform: none; width: 32px; height: 32px; right: 10px; bottom: 10px; }
+}
+@media (max-width: 640px) {
+  /* CTA acquisto: pulsanti a tutta larghezza */
+  .start__cta, .offer-btn-wrap { display: block; width: 100%; }
+  .hero__cta-primary, .start__btn, .offer-btn {
+    width: 100%;
+    justify-content: center;
+    padding: 15px 12px;
+    font-size: 18px;
+  }
+}
+@media (max-width: 480px) {
+  .studio__stats { gap: 8px; }
+  .stat { padding: 14px 8px; }
+  .days { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rf-kenburns { animation: none; }
+  .studio__img, .about-reformer__img, .start__img { transform: none; }
+}
+</style>

@@ -53,7 +53,7 @@
           </button>
         </div>
         <div class="ms-dropdown" id="ms-att-drop" role="listbox" aria-multiselectable="true" hidden>
-          {['Sala Pesi','Personal Training','Small Group','Cross Cardio','Functional Training','Interval Training','Met-Con','Pilates','Postural','Pre-Boxing','Zumba'].map(a => (
+          {['Sala Pesi','Personal Training','Small Group','Cross Cardio','Functional Training','Interval Training','Met-Con','Pilates','Reformer','Postural','Pre-Boxing'].map(a => (
             <label class="ms-option" role="option">
               <input type="checkbox" value={a} data-group="attivita" />
               <span>{a}</span>
@@ -521,6 +521,7 @@
 
   /* ─── State ─── */
   let iscritto = null; // 'si' | 'no'
+  let origine  = '';   // pagina/offerta da cui è stato aperto il modale
   const sel = { attivita: new Set(), obiettivo: new Set() };
 
   /* ─── DOM refs ─── */
@@ -650,7 +651,11 @@
   }
 
   document.querySelectorAll('.contact-trigger').forEach(b =>
-    b.addEventListener('click', e => { e.preventDefault(); openModal(); })
+    b.addEventListener('click', e => {
+      e.preventDefault();
+      origine = b.dataset.origine || location.pathname;
+      openModal();
+    })
   );
   document.getElementById('ct-close').addEventListener('click', closeModal);
   backdrop.addEventListener('click', closeModal);
@@ -757,6 +762,7 @@
         canale_preferito: canaleScelto,
       }),
       richiesta,
+      origine,
       nome, cognome, email,
       telefono:  `${prefisso} ${numero}`,
       timestamp: new Date().toISOString(),
