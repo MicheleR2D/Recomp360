@@ -43,6 +43,13 @@ const pathname = Astro.url.pathname;
         >Corsi</a>
       </li>
 
+      <!-- Reformer — pagina My Reformer Start -->
+      <li class="nav__item">
+        <a
+          href={`${base}my-reformer-start`}
+          class:list={['nav__link', { 'is-active': pathname.includes('/my-reformer-start') }]}
+        >Reformer</a>
+      </li>
 
     </ul>
 
@@ -362,6 +369,7 @@ const pathname = Astro.url.pathname;
   .nav__links.is-open .nav__item:nth-child(2)::before { opacity: 1; transform: translateY(0); transition-delay: 0.15s; }
   .nav__links.is-open .nav__item:nth-child(3)::before { opacity: 1; transform: translateY(0); transition-delay: 0.25s; }
   .nav__links.is-open .nav__item:nth-child(4)::before { opacity: 1; transform: translateY(0); transition-delay: 0.35s; }
+  .nav__links.is-open .nav__item:nth-child(5)::before { opacity: 1; transform: translateY(0); transition-delay: 0.45s; }
 
   .nav__link {
     font-family: var(--font-head);
@@ -382,6 +390,7 @@ const pathname = Astro.url.pathname;
   .nav__links.is-open .nav__item:nth-child(2) .nav__link { opacity: 1; transform: translateY(0); transition-delay: 0.17s; }
   .nav__links.is-open .nav__item:nth-child(3) .nav__link { opacity: 1; transform: translateY(0); transition-delay: 0.27s; }
   .nav__links.is-open .nav__item:nth-child(4) .nav__link { opacity: 1; transform: translateY(0); transition-delay: 0.37s; }
+  .nav__links.is-open .nav__item:nth-child(5) .nav__link { opacity: 1; transform: translateY(0); transition-delay: 0.47s; }
 
   /* Linea che si espande dal centro all'hover */
   .nav__link::after {
@@ -397,7 +406,7 @@ const pathname = Astro.url.pathname;
     transition: width 0.35s cubic-bezier(0.16, 1, 0.3, 1);
   }
   .nav__link:hover::after  { width: 56%; }
-  .nav__link.is-active::after { width: 56%; }
+  .nav__link.is-active::after { width: 56%; left: 50%; right: auto; }
 
   .nav__cta { display: none; }
   .nav__burger { display: flex; }
