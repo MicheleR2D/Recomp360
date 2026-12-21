@@ -86,24 +86,30 @@ const arrow = '<line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 1
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" set:html={arrow}></svg>
           </button>
         </div>
-        <a href="#orari" class="btn-outline rf-secondary">Vedi gli orari</a>
+        <a href="#orari" class="btn-outline rf-secondary">Vai agli orari</a>
       </div>
-    </div>
-    <div class="page-hero__scroll" aria-hidden="true">
-      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-        <line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/>
-      </svg>
     </div>
   </section>
 
   <!-- LO STUDIO -->
   <section id="studio" class="section">
     <div class="container">
-      <div class="studio">
-        <div class="studio__text reveal-right">
+      <!-- Layout titolo → immagine → testo su mobile (come team-top in Metodo) -->
+      <div class="split">
+        <div class="split__header reveal-right">
           <h2>UN NUOVO <span class="text-accent">STUDIO</span></h2>
           <div class="divider"></div>
-          <p class="studio__desc">Abbiamo aperto uno studio interamente dedicato al Pilates Reformer, in uno spazio riservato proprio di fianco alla palestra Recomp360. Un ambiente curato e tranquillo, lontano dal ritmo della sala pesi: qui l'attenzione è tutta su di te e sulla qualità del movimento.</p>
+        </div>
+        <div class="split__img-wrap reveal-left">
+          <img
+            src={`${base}images/reformer/reformer-studio.jpg`}
+            alt="Lo studio Reformer Recomp360 con il neon del logo e la scritta Flow Breathe Control"
+            class="split__img split__img--studio"
+            loading="lazy"
+          />
+        </div>
+        <div class="split__body reveal-right">
+          <p class="split__desc">Abbiamo aperto uno studio interamente dedicato al Pilates Reformer, in uno spazio riservato proprio di fianco alla palestra Recomp360. Un ambiente curato e tranquillo, lontano dal ritmo della sala pesi: qui l'attenzione è tutta su di te e sulla qualità del movimento.</p>
           <div class="studio__stats">
             <div class="stat reveal reveal-delay-1">
               <span class="stat__num" data-count="7">7</span>
@@ -119,39 +125,37 @@ const arrow = '<line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 1
             </div>
           </div>
         </div>
-        <div class="frame reveal-left">
-          <div class="studio__img-wrap">
-            <img
-              src={`${base}images/reformer/reformer-studio.jpg`}
-              alt="Lo studio Reformer Recomp360 con il neon del logo e la scritta Flow Breathe Control"
-              class="studio__img parallax"
-              loading="lazy"
-            />
-          </div>
-        </div>
       </div>
     </div>
   </section>
 
-  <!-- SMALL CLASS -->
+  <!-- SMALL CLASS — card in evidenza con bordo neon, come in Metodo -->
   <section class="section section--alt">
     <div class="container">
-      <div class="about-reformer about-reformer--solo">
-        <div class="frame frame--alt reveal-left">
-          <div class="about-reformer__img-wrap">
+      <div class="detail-section-header reveal">
+        <h2>SMALL <span class="text-accent">CLASS</span></h2>
+        <div class="divider anim-divider"></div>
+      </div>
+      <div class="cta-glow-wrap detail-featured-wrap reveal">
+        <div class="detail-card detail-card--featured">
+          <div class="detail-card__img-wrap">
             <img
               src={`${base}images/reformer/reformer-coach.jpg`}
               alt="L'istruttore Recomp360 segue le allieve durante una small class di Pilates Reformer"
-              class="about-reformer__img parallax"
+              class="detail-card__img"
               loading="lazy"
             />
           </div>
-        </div>
-        <div class="about-reformer__text reveal-right">
-          <h2>SMALL <span class="text-accent">CLASS</span></h2>
-          <div class="divider"></div>
-          <p class="about-reformer__desc">Lo studio è attrezzato con 7 lettini Reformer e le lezioni si svolgono solo in small class a numero chiuso: massimo 7 persone. Hai l'energia del piccolo gruppo e la cura individuale di un personal trainer.</p>
-          <p class="about-reformer__desc">L'istruttore corregge la tua postura in tempo reale e regola la resistenza delle molle sul tuo profilo, esercizio dopo esercizio.</p>
+          <div class="detail-card__body">
+            <h3>CURA DA PERSONAL TRAINER</h3>
+            <p>Lo studio è attrezzato con 7 lettini Reformer e le lezioni si svolgono solo in small class a numero chiuso. Hai l'energia del piccolo gruppo e la cura individuale di un personal trainer.</p>
+            <ul class="feature-list">
+              <li><span class="check">✓</span> Massimo 7 persone per lezione</li>
+              <li><span class="check">✓</span> Postura corretta in tempo reale</li>
+              <li><span class="check">✓</span> Molle regolate sul tuo profilo</li>
+              <li><span class="check">✓</span> Studio riservato accanto alla palestra</li>
+            </ul>
+          </div>
         </div>
       </div>
     </div>
@@ -177,7 +181,7 @@ const arrow = '<line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 1
           </div>
         ))}
       </div>
-      <a href={`${base}metodo`} class="btn-outline days__link">
+      <a href={`${base}metodo`} class="btn-outline rf-link rf-link--accent">
         Scopri il metodo Recomp360
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" set:html={arrow}></svg>
       </a>
@@ -187,12 +191,20 @@ const arrow = '<line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 1
   <!-- COME INIZIARE -->
   <section class="section section--alt">
     <div class="container">
-      <div class="start">
-        <div class="start__text">
-          <div class="detail-section-header reveal">
-            <h2>COME <span class="text-accent">INIZIARE</span></h2>
-            <div class="divider anim-divider"></div>
-          </div>
+      <div class="split split--reverse">
+        <div class="split__header reveal-left">
+          <h2>COME <span class="text-accent">INIZIARE</span></h2>
+          <div class="divider"></div>
+        </div>
+        <div class="split__img-wrap reveal-right">
+          <img
+            src={`${base}images/reformer/reformer-steps.jpg`}
+            alt="Il coach Recomp360 spiega un esercizio alle allieve durante una lezione di Reformer"
+            class="split__img split__img--start"
+            loading="lazy"
+          />
+        </div>
+        <div class="split__body">
           <div class="steps">
             <span class="steps__line" aria-hidden="true"></span>
             <ol class="steps__list">
@@ -212,16 +224,6 @@ const arrow = '<line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 1
               2 lezioni al prezzo di 1
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" set:html={arrow}></svg>
             </button>
-          </div>
-        </div>
-        <div class="frame reveal-right">
-          <div class="start__img-wrap">
-            <img
-              src={`${base}images/reformer/reformer-steps.jpg`}
-              alt="Il coach Recomp360 spiega un esercizio alle allieve durante una lezione di Reformer"
-              class="start__img parallax"
-              loading="lazy"
-            />
           </div>
         </div>
       </div>
@@ -277,8 +279,8 @@ const arrow = '<line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 1
       <p class="days__note">
         Gli istruttori, gli orari e la tipologia di lezione possono variare durante l'anno per garantire la qualità del servizio.
       </p>
-      <a href={`${base}corsi#schedule`} class="btn-outline days__link">
-        Vedi tutti gli orari dei corsi
+      <a href={`${base}corsi#schedule`} class="btn-outline rf-link">
+        Vai agli orari
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" set:html={arrow}></svg>
       </a>
     </div>
@@ -379,26 +381,6 @@ const arrow = '<line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 1
     });
   });
 
-  /* ── Parallax leggero sulle immagini ── */
-  const para = Array.from(document.querySelectorAll<HTMLElement>('.parallax'));
-  if (!reduced && para.length) {
-    let ticking = false;
-    const update = () => {
-      const vh = window.innerHeight;
-      for (const img of para) {
-        const r = img.parentElement!.getBoundingClientRect();
-        if (r.bottom < 0 || r.top > vh) continue;
-        const prog = (r.top + r.height / 2 - vh / 2) / vh;
-        img.style.transform = `translateY(${(prog * -24).toFixed(1)}px) scale(1.08)`;
-      }
-      ticking = false;
-    };
-    window.addEventListener('scroll', () => {
-      if (!ticking) { ticking = true; requestAnimationFrame(update); }
-    }, { passive: true });
-    update();
-  }
-
   /* ── Lightbox galleria ── */
   const lb = document.getElementById('lb')!;
   const lbImg = lb.querySelector<HTMLImageElement>('.lb__img')!;
@@ -474,6 +456,25 @@ const arrow = '<line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 1
   border-width: 1.5px;
 }
 
+/* Link-pulsante sotto le sezioni: stessa misura di "Vai agli orari" in Corsi */
+.rf-link {
+  margin-top: 32px;
+  white-space: nowrap;
+  text-decoration: none;
+}
+.rf-link svg { transition: transform .25s ease; }
+.rf-link:hover svg { transform: translateX(4px); }
+/* Variante rossa (Scopri il metodo) */
+.rf-link--accent {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.rf-link--accent:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--white);
+}
+
 /* ── HERO: Ken Burns ───────────────────────────────────────────────────────── */
 @keyframes kenburns {
   from { transform: scale(1.12); }
@@ -531,37 +532,95 @@ const arrow = '<line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 1
   line-height: 1.7;
 }
 
-/* ── CORNICE CON ANGOLI NEON ───────────────────────────────────────────────── */
-.frame { position: relative; }
-.frame::before,
-.frame::after {
-  content: '';
-  position: absolute;
-  width: 56px; height: 56px;
-  border: 2px solid var(--accent);
-  pointer-events: none;
-  z-index: 2;
-  filter: drop-shadow(0 0 6px rgba(229,51,50,0.6));
-}
-.frame::before { top: -10px; left: -10px; border-right: 0; border-bottom: 0; }
-.frame::after  { bottom: -10px; right: -10px; border-left: 0; border-top: 0; }
-.frame--alt::before { left: auto; right: -10px; border-right: 2px solid var(--accent); border-left: 0; }
-.frame--alt::after  { right: auto; left: -10px; border-left: 2px solid var(--accent); border-right: 0; }
-
-/* ── LO STUDIO ─────────────────────────────────────────────────────────────── */
-.studio {
+/* ── SPLIT: titolo → immagine → testo su mobile (come team-top in Metodo) ──── */
+.split {
   display: grid;
-  grid-template-columns: 1fr 1.1fr;
-  gap: 64px;
-  align-items: center;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr auto auto 1fr;
+  grid-template-areas:
+    "img ."
+    "img header"
+    "img body"
+    "img .";
+  gap: 0 60px;
 }
-.studio__desc {
+.split--reverse {
+  grid-template-areas:
+    ". img"
+    "header img"
+    "body img"
+    ". img";
+}
+.split__header   { grid-area: header; }
+.split__img-wrap { grid-area: img; align-self: center; overflow: hidden; border-radius: 4px; }
+.split__body     { grid-area: body; }
+.split__img {
+  width: 100%;
+  display: block;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.16,1,0.3,1);
+}
+.split__img-wrap:hover .split__img { transform: scale(1.04); }
+.split__img--studio { aspect-ratio: 16 / 11; }
+.split__img--start  { aspect-ratio: 4 / 5; object-position: 62% center; }
+.split__desc {
   margin-top: 24px;
   font-size: 18px;
   color: var(--white);
   line-height: 1.7;
   max-width: 520px;
 }
+.split--reverse .split__body { padding-top: 32px; }
+
+/* ── NEON BORDER per la card in evidenza (identico a Metodo) ───────────────── */
+.detail-featured-wrap {
+  display: block;
+  width: 100%;
+  position: relative;
+  isolation: isolate;
+}
+.detail-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+  transition: border-color .3s, box-shadow .3s;
+}
+.detail-card:hover {
+  border-color: var(--accent);
+  box-shadow: 0 8px 32px rgba(229,51,50,0.10);
+}
+.detail-card--featured {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-color: var(--accent-dim-40);
+  position: relative;
+  z-index: 1;
+  min-height: 420px;
+}
+.detail-card--featured .detail-card__body {
+  padding: 48px 44px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.detail-card--featured .detail-card__img-wrap { min-height: 420px; }
+.detail-card__img-wrap { overflow: hidden; }
+.detail-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s cubic-bezier(0.16,1,0.3,1);
+}
+.detail-card:hover .detail-card__img { transform: scale(1.06); }
+.detail-card h3 { margin: 0 0 14px; color: var(--accent); }
+.detail-card p  { font-size: 18px; color: var(--white); line-height: 1.7; margin-bottom: 28px; }
+.feature-list { display: flex; flex-direction: column; gap: 12px; padding: 0; margin: 0; }
+.feature-list li { display: flex; align-items: center; gap: 10px; font-size: 18px; color: var(--white); list-style: none; }
+.check { color: var(--accent); font-weight: 700; }
+
+/* ── STATISTICHE STUDIO ────────────────────────────────────────────────────── */
 .studio__stats {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -596,42 +655,6 @@ const arrow = '<line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 1
   color: var(--white);
   line-height: 1.35;
 }
-.studio__img-wrap,
-.about-reformer__img-wrap {
-  overflow: hidden;
-  border-radius: 4px;
-  border: 1px solid var(--border);
-  box-shadow: 0 40px 90px -30px rgba(229,51,50,0.35);
-}
-.studio__img,
-.about-reformer__img {
-  width: 100%;
-  display: block;
-  object-fit: cover;
-  transform: scale(1.08);
-  will-change: transform;
-}
-.studio__img { aspect-ratio: 16 / 10; }
-
-/* ── IL REFORMER ───────────────────────────────────────────────────────────── */
-.about-reformer {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 64px;
-  align-items: center;
-  margin-bottom: 56px;
-}
-.about-reformer--solo { margin-bottom: 0; }
-.about-reformer__img { aspect-ratio: 4 / 3; }
-.about-reformer__desc {
-  margin-top: 20px;
-  font-size: 18px;
-  color: var(--white);
-  line-height: 1.7;
-  max-width: 540px;
-}
-.about-reformer__desc:first-of-type { margin-top: 24px; }
-
 /* ── SPOTLIGHT (pillars + giorni) ──────────────────────────────────────────── */
 .pillar, .day-card { position: relative; overflow: hidden; isolation: isolate; }
 .pillar::before, .day-card::before {
@@ -850,41 +873,9 @@ const arrow = '<line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 1
   font-style: italic;
   max-width: 100%;
 }
-.days__link {
-  margin-top: 28px;
-  padding: 14px 32px;
-  font-size: 18px;
-  letter-spacing: 0.08em;
-  text-decoration: none;
-}
-.days__link svg { width: 18px; height: 18px; transition: transform .25s ease; }
-.days__link:hover svg { transform: translateX(4px); }
-
 /* ── COME INIZIARE ─────────────────────────────────────────────────────────── */
-.start {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 64px;
-  align-items: center;
-}
-.start .detail-section-header { margin-bottom: 40px; }
 .start__cta { margin-top: 44px; }
 .start__btn { padding: 16px 36px; font-size: 20px; white-space: nowrap; }
-.start__img-wrap {
-  overflow: hidden;
-  border-radius: 4px;
-  border: 1px solid var(--border);
-  box-shadow: 0 40px 90px -30px rgba(229,51,50,0.35);
-}
-.start__img {
-  width: 100%;
-  display: block;
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
-  object-position: 62% center;
-  transform: scale(1.08);
-  will-change: transform;
-}
 .steps { position: relative; }
 .steps__list {
   display: flex;
@@ -994,9 +985,19 @@ const arrow = '<line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 1
   .days { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 900px) {
-  .studio, .about-reformer, .start { grid-template-columns: 1fr; gap: 40px; }
-  .studio .frame { order: -1; }
-  .start__img { aspect-ratio: 16 / 10; object-position: 70% center; }
+  /* Ordine mobile: titolo → immagine → testo */
+  .split,
+  .split--reverse {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+    grid-template-areas: "header" "img" "body";
+    gap: 24px;
+  }
+  .split--reverse .split__body { padding-top: 8px; }
+  .split__img--start { aspect-ratio: 16 / 10; object-position: 70% center; }
+  .detail-card--featured { grid-template-columns: 1fr; min-height: 0; }
+  .detail-card--featured .detail-card__img-wrap { min-height: 280px; }
+  .detail-card--featured .detail-card__body { padding: 28px 32px 36px; }
   .pillars { grid-template-columns: 1fr; }
   .offer-section__grid { grid-template-columns: 1fr; }
   .offer-section__left,
@@ -1016,6 +1017,17 @@ const arrow = '<line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 1
   .gallery__item--6 { grid-column: 1 / span 2; grid-row: 4; }
   .gallery__item--7 { grid-column: 1 / span 2; grid-row: 5; }
   .gallery__zoom { opacity: 1; transform: none; width: 32px; height: 32px; right: 10px; bottom: 10px; }
+
+  /* Orari: più fasce nello stesso giorno sulla stessa riga, con separatore */
+  .day-card__slots { flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 10px 0; }
+  .day-card__slots li + li::before {
+    content: '';
+    align-self: center;
+    width: 1px;
+    height: 18px;
+    margin: 0 16px;
+    background: linear-gradient(180deg, transparent, var(--accent), transparent);
+  }
 }
 @media (max-width: 640px) {
   /* CTA acquisto: pulsanti a tutta larghezza */
@@ -1035,6 +1047,6 @@ const arrow = '<line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 1
 
 @media (prefers-reduced-motion: reduce) {
   .rf-kenburns { animation: none; }
-  .studio__img, .about-reformer__img, .start__img { transform: none; }
+  .cta-glow-wrap::before, .cta-glow-wrap::after { animation: none; }
 }
 </style>
