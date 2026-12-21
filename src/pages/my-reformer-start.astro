@@ -9,19 +9,19 @@ const base = import.meta.env.BASE_URL;
 
 const pillars = [
   {
-    word: 'FLOW',
-    text: 'Movimenti continui e fluidi, guidati dal carrello scorrevole del Reformer.',
-    icon: '<path d="M3 12c2.5-4 5-4 7.5 0s5 4 7.5 0"/><path d="M3 17c2.5-4 5-4 7.5 0s5 4 7.5 0" opacity="0.45"/><path d="M3 7c2.5-4 5-4 7.5 0s5 4 7.5 0" opacity="0.45"/>',
-  },
-  {
-    word: 'BREATHE',
-    text: 'Il respiro accompagna ogni esercizio, per lavorare in profondità e sciogliere la tensione.',
+    word: 'CORE',
+    text: 'Tonificazione profonda del core, più controllo del movimento e muscoli allungati.',
     icon: '<circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="7" opacity="0.55"/><circle cx="12" cy="12" r="10.5" opacity="0.25"/>',
   },
   {
-    word: 'CONTROL',
-    text: 'Core attivo, postura allineata e precisione in ogni singolo movimento.',
-    icon: '<circle cx="12" cy="12" r="9"/><line x1="12" y1="3" x2="12" y2="7"/><line x1="12" y1="17" x2="12" y2="21"/><line x1="3" y1="12" x2="7" y2="12"/><line x1="17" y1="12" x2="21" y2="12"/><circle cx="12" cy="12" r="1.5"/>',
+    word: 'POSTURA',
+    text: 'Una postura migliore con un lavoro a basso impatto sulle articolazioni.',
+    icon: '<line x1="12" y1="2" x2="12" y2="22"/><line x1="9" y1="5" x2="15" y2="5"/><line x1="8" y1="9.5" x2="16" y2="9.5"/><line x1="9" y1="14" x2="15" y2="14"/><line x1="8" y1="18.5" x2="16" y2="18.5"/>',
+  },
+  {
+    word: 'SINERGIA',
+    text: 'Come percorso a sé nello studio o insieme ai programmi della palestra, per accelerare la ricomposizione corporea.',
+    icon: '<circle cx="9" cy="12" r="6"/><circle cx="15" cy="12" r="6"/>',
   },
 ];
 
@@ -33,9 +33,9 @@ const reformerDays = [
 ];
 
 const steps = [
-  { title: 'PRENOTA', text: 'Lasciaci i tuoi contatti: ti ricontattiamo per fissare la tua prima lezione.' },
-  { title: 'PRIMA LEZIONE', text: 'Sali sul Reformer: il coach ti segue passo dopo passo e regola le molle in base al tuo livello.' },
-  { title: 'LEZIONE IN OMAGGIO', text: 'La seconda lezione è un regalo nostro, da utilizzare entro 7 giorni.' },
+  { title: 'ACQUISTA', text: 'Lasciaci i tuoi contatti: ti ricontattiamo per l\'acquisto e per fissare la prima lezione.' },
+  { title: 'PRIMA LEZIONE', text: 'Entri in una small class da massimo 7 persone: l\'istruttore regola le molle sul tuo profilo e ti corregge in tempo reale.' },
+  { title: 'LEZIONE IN OMAGGIO', text: 'La seconda lezione te la regaliamo noi, da utilizzare entro 7 giorni.' },
 ];
 
 const gallery = [
@@ -53,7 +53,7 @@ const arrow = '<line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 1
 
 <Layout
   title="My Reformer Start — Pilates Reformer Roma Prenestina | Recomp360"
-  description="Scopri il nuovo studio Reformer di Recomp360 a Roma Est, zona Prenestina: 7 postazioni, Pilates su Reformer per tutti i livelli. Acquista una lezione e la seconda è in omaggio."
+  description="Il nuovo studio di Pilates Reformer accanto alla palestra Recomp360, Roma Est zona Prenestina: small class da massimo 7 persone. Acquista una lezione e la seconda è in omaggio."
   image="/images/og/og-reformer.jpg"
   canonical="https://www.recomp360.it/my-reformer-start"
 >
@@ -77,7 +77,7 @@ const arrow = '<line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 1
         <span class="m-line m-line--2">MY REFORMER</span>
         <span class="m-line m-line--3 text-accent">START</span>
       </h1>
-      <p class="page-hero__sub m-sub">Il nuovo studio accanto alla palestra. Acquista una lezione e la seconda è in omaggio.</p>
+      <p class="page-hero__sub m-sub">Il nuovo studio di Pilates Reformer accanto alla palestra, in small class da massimo 7 persone. Acquista una lezione e la seconda è in omaggio, da utilizzare entro 7 giorni.</p>
       <div class="hero__ctas m-ctas">
         <div class="cta-glow-wrap">
           <button class="btn-primary hero__cta-primary contact-trigger" data-origine="my-reformer-start">
@@ -102,19 +102,19 @@ const arrow = '<line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 1
         <div class="studio__text reveal-right">
           <h2>UN NUOVO <span class="text-accent">STUDIO</span></h2>
           <div class="divider"></div>
-          <p class="studio__desc">Accanto alla palestra è nato uno spazio dedicato al Pilates su Reformer: sette postazioni, luce calda, piante e il neon Recomp360 a ricordarti perché sei qui. Un ambiente raccolto, pensato per allenarti con calma, concentrazione e controllo.</p>
+          <p class="studio__desc">Abbiamo aperto uno studio interamente dedicato al Pilates Reformer, in uno spazio riservato proprio di fianco alla palestra Recomp360. Un ambiente curato e tranquillo, lontano dal ritmo della sala pesi: qui l'attenzione è tutta su di te e sulla qualità del movimento.</p>
           <div class="studio__stats">
             <div class="stat reveal reveal-delay-1">
               <span class="stat__num" data-count="7">7</span>
-              <span class="stat__label">Postazioni Reformer</span>
+              <span class="stat__label">Lettini Reformer</span>
             </div>
             <div class="stat reveal reveal-delay-2">
               <span class="stat__num">1+1</span>
               <span class="stat__label">Lezione in omaggio</span>
             </div>
             <div class="stat reveal reveal-delay-3">
-              <span class="stat__num">ALL</span>
-              <span class="stat__label">Tutti i livelli</span>
+              <span class="stat__num">100%</span>
+              <span class="stat__label">Dedicato al Reformer</span>
             </div>
           </div>
         </div>
@@ -132,26 +132,37 @@ const arrow = '<line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 1
     </div>
   </section>
 
-  <!-- IL REFORMER -->
+  <!-- SMALL CLASS -->
   <section class="section section--alt">
     <div class="container">
-      <div class="about-reformer">
+      <div class="about-reformer about-reformer--solo">
         <div class="frame frame--alt reveal-left">
           <div class="about-reformer__img-wrap">
             <img
               src={`${base}images/reformer/reformer-coach.jpg`}
-              alt="Il coach Recomp360 spiega l'esercizio alle allieve durante una lezione di Reformer"
+              alt="L'istruttore Recomp360 segue le allieve durante una small class di Pilates Reformer"
               class="about-reformer__img parallax"
               loading="lazy"
             />
           </div>
         </div>
         <div class="about-reformer__text reveal-right">
-          <h2>COS'È IL <span class="text-accent">REFORMER</span></h2>
+          <h2>SMALL <span class="text-accent">CLASS</span></h2>
           <div class="divider"></div>
-          <p class="about-reformer__desc">Il Reformer è il macchinario del Pilates con carrello scorrevole, molle regolabili e cinghie: la resistenza accompagna e sostiene il movimento, per un allenamento efficace e a basso impatto sulle articolazioni.</p>
-          <p class="about-reformer__desc">Le lezioni sono adatte a tutti i livelli, da chi inizia a chi cerca un lavoro più mirato su core e postura. Intensità media, massima attenzione alla qualità del movimento.</p>
+          <p class="about-reformer__desc">Lo studio è attrezzato con 7 lettini Reformer e le lezioni si svolgono solo in small class a numero chiuso: massimo 7 persone. Hai l'energia del piccolo gruppo e la cura individuale di un personal trainer.</p>
+          <p class="about-reformer__desc">L'istruttore corregge la tua postura in tempo reale e regola la resistenza delle molle sul tuo profilo, esercizio dopo esercizio.</p>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- METODO RECOMP360 -->
+  <section class="section">
+    <div class="container">
+      <div class="detail-section-header reveal">
+        <h2>PARTE DEL <span class="text-accent">METODO</span></h2>
+        <div class="divider anim-divider"></div>
+        <p class="detail-section-desc">Il Pilates Reformer non è una lezione generica: entra a pieno titolo nel metodo Recomp360. Si parte dal Fitness Profiling, l'analisi dei tuoi punti di forza e di quelli da migliorare, e il lavoro sul Reformer diventa parte di un percorso preciso, misurabile e orientato a risultati concreti.</p>
       </div>
 
       <div class="pillars">
@@ -165,11 +176,15 @@ const arrow = '<line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 1
           </div>
         ))}
       </div>
+      <a href={`${base}metodo`} class="btn-outline days__link">
+        Scopri il metodo Recomp360
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" set:html={arrow}></svg>
+      </a>
     </div>
   </section>
 
   <!-- COME INIZIARE -->
-  <section class="section">
+  <section class="section section--alt">
     <div class="container">
       <div class="start">
         <div class="start__text">
@@ -213,12 +228,12 @@ const arrow = '<line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 1
   </section>
 
   <!-- GALLERY -->
-  <section class="section section--alt">
+  <section class="section">
     <div class="container">
       <div class="detail-section-header reveal">
         <h2>DENTRO LO <span class="text-accent">STUDIO</span></h2>
         <div class="divider anim-divider"></div>
-        <p class="detail-section-desc">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+        <p class="detail-section-desc">Uno spazio riservato, curato e silenzioso, a pochi passi dalla sala pesi. È qui che si svolgono le small class di Pilates Reformer.</p>
       </div>
       <div class="gallery">
         {gallery.map((g, i) => (
@@ -236,12 +251,12 @@ const arrow = '<line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 1
   </section>
 
   <!-- ORARI -->
-  <section id="orari" class="section">
+  <section id="orari" class="section section--alt">
     <div class="container">
       <div class="detail-section-header reveal">
         <h2>ORARI <span class="text-accent">REFORMER</span></h2>
         <div class="divider anim-divider"></div>
-        <p class="detail-section-desc">Le lezioni di Reformer della settimana. Prenota con anticipo: le postazioni sono limitate.</p>
+        <p class="detail-section-desc">Le small class di Pilates Reformer della settimana. Sono a numero chiuso, massimo 7 persone: prenota con anticipo.</p>
       </div>
       <div class="days">
         {reformerDays.map((d, i) => (
@@ -274,14 +289,14 @@ const arrow = '<line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 1
       <div class="offer-section__grid">
         <div class="offer-section__left reveal-left">
           <h2>MY REFORMER<br />START</h2>
-          <p class="offer-section__desc">Acquista una lezione e la seconda è in omaggio.</p>
+          <p class="offer-section__desc">L'offerta di lancio del nuovo studio: acquista una lezione e ricevi la seconda in omaggio, da utilizzare entro 7 giorni.</p>
         </div>
         <div class="offer-section__right reveal-right">
           <ul class="offer-list">
-            <li class="reveal reveal-delay-1"><span class="check-icon">✓</span> 2 lezioni al prezzo di 1</li>
-            <li class="reveal reveal-delay-2"><span class="check-icon">✓</span> Lezione in omaggio entro 7 giorni</li>
-            <li class="reveal reveal-delay-3"><span class="check-icon">✓</span> Adatta a tutti i livelli</li>
-            <li class="reveal reveal-delay-4"><span class="check-icon">✓</span> Studio da 7 postazioni Reformer</li>
+            <li class="reveal reveal-delay-1"><span class="check-icon">✓</span> 1 lezione acquistata + 1 in omaggio</li>
+            <li class="reveal reveal-delay-2"><span class="check-icon">✓</span> Lezione omaggio da usare entro 7 giorni</li>
+            <li class="reveal reveal-delay-3"><span class="check-icon">✓</span> Small class da massimo 7 persone</li>
+            <li class="reveal reveal-delay-4"><span class="check-icon">✓</span> Molle regolate sul tuo profilo</li>
           </ul>
           <div class="cta-glow-wrap offer-btn-wrap reveal reveal-delay-4">
             <button class="btn-primary offer-btn contact-trigger" data-origine="my-reformer-start">
@@ -294,10 +309,6 @@ const arrow = '<line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 1
     </div>
   </section>
 
-  <!-- CTA FISSA MOBILE -->
-  <div class="sticky-cta" id="sticky-cta" aria-hidden="true">
-    <button class="btn-primary sticky-cta__btn contact-trigger" data-origine="my-reformer-start" tabindex="-1">2 lezioni al prezzo di 1</button>
-  </div>
 
   <!-- LIGHTBOX -->
   <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Galleria foto dello studio Reformer" aria-hidden="true">
@@ -386,21 +397,6 @@ const arrow = '<line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 1
     }, { passive: true });
     update();
   }
-
-  /* ── CTA fissa mobile ── */
-  const sticky = document.getElementById('sticky-cta')!;
-  const stickyBtn = sticky.querySelector('button')!;
-  const hero = document.getElementById('rf-hero')!;
-  const offer = document.getElementById('offer')!;
-  let heroVisible = true, offerVisible = false;
-  const setSticky = () => {
-    const show = !heroVisible && !offerVisible;
-    sticky.classList.toggle('is-visible', show);
-    sticky.setAttribute('aria-hidden', String(!show));
-    stickyBtn.tabIndex = show ? 0 : -1;
-  };
-  new IntersectionObserver(([e]) => { heroVisible = e.isIntersecting; setSticky(); }).observe(hero);
-  new IntersectionObserver(([e]) => { offerVisible = e.isIntersecting; setSticky(); }, { threshold: 0.15 }).observe(offer);
 
   /* ── Lightbox galleria ── */
   const lb = document.getElementById('lb')!;
@@ -624,6 +620,7 @@ const arrow = '<line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 1
   align-items: center;
   margin-bottom: 56px;
 }
+.about-reformer--solo { margin-bottom: 0; }
 .about-reformer__img { aspect-ratio: 4 / 3; }
 .about-reformer__desc {
   margin-top: 20px;
@@ -990,29 +987,6 @@ const arrow = '<line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 1
 .offer-btn { position: relative; z-index: 1; background: var(--bg); white-space: nowrap; padding: 16px 36px; font-size: 20px; }
 .offer-btn:hover { background: var(--accent); }
 .offer-btn-wrap { display: inline-block; isolation: isolate; position: relative; margin-top: auto; }
-
-/* ── CTA FISSA MOBILE ──────────────────────────────────────────────────────── */
-.sticky-cta { display: none; }
-@media (max-width: 768px) {
-  .sticky-cta {
-    position: fixed;
-    left: 12px; right: 12px;
-    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
-    z-index: 90;
-    display: flex;
-    padding: 8px;
-    border: 1px solid rgba(229,51,50,0.45);
-    border-radius: 6px;
-    background: rgba(18,18,18,0.88);
-    -webkit-backdrop-filter: blur(12px);
-    backdrop-filter: blur(12px);
-    box-shadow: 0 16px 40px rgba(0,0,0,0.55);
-    transform: translateY(140%);
-    transition: transform .45s cubic-bezier(0.16,1,0.3,1);
-  }
-  .sticky-cta.is-visible { transform: none; }
-  .sticky-cta__btn { width: 100%; justify-content: center; padding: 14px 16px; font-size: 16px; white-space: nowrap; }
-}
 
 /* ── RESPONSIVE ────────────────────────────────────────────────────────────── */
 @media (max-width: 1024px) {
