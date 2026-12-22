@@ -26,10 +26,12 @@ const pillars = [
 ];
 
 const reformerDays = [
-  { day: 'Lunedì',  slots: [{ time: '19:00', room: 'Sala Rebalance' }] },
-  { day: 'Martedì', slots: [{ time: '09:00' }, { time: '20:00' }] },
-  { day: 'Giovedì', slots: [{ time: '09:00' }, { time: '19:00', room: 'Sala Rebalance' }] },
-  { day: 'Sabato',  slots: [{ time: '12:10' }] },
+  { day: 'Lunedì',    slots: [{ time: '19:00' }, { time: '20:00' }] },
+  { day: 'Martedì',   slots: [{ time: '09:00' }, { time: '19:00' }, { time: '20:00' }] },
+  { day: 'Mercoledì', slots: [{ time: '18:00' }, { time: '20:00' }] },
+  { day: 'Giovedì',   slots: [{ time: '09:00' }, { time: '19:00' }, { time: '20:00' }] },
+  { day: 'Venerdì',   slots: [{ time: '18:00' }] },
+  { day: 'Sabato',    slots: [{ time: '10:00' }, { time: '12:10' }] },
 ];
 
 const steps = [
@@ -835,7 +837,7 @@ const arrow = '<line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 1
 /* ── ORARI ─────────────────────────────────────────────────────────────────── */
 .days {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 16px;
 }
 .day-card {
@@ -1022,15 +1024,22 @@ const arrow = '<line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 1
   .gallery__zoom { opacity: 1; transform: none; width: 32px; height: 32px; right: 10px; bottom: 10px; }
 
   /* Orari: più fasce nello stesso giorno sulla stessa riga, con separatore */
-  .day-card__slots { flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 10px 0; }
+  /* Mai a capo: così il separatore non resta isolato a inizio riga */
+  .day-card__slots { flex-direction: row; flex-wrap: nowrap; align-items: center; gap: 0; }
+  .day-card__slots li { flex-wrap: nowrap; gap: 0; align-items: center; }
   .day-card__slots li + li::before {
     content: '';
-    align-self: center;
+    flex: none;
     width: 1px;
     height: 18px;
-    margin: 0 16px;
+    margin: 0 14px;
     background: linear-gradient(180deg, transparent, var(--accent), transparent);
   }
+}
+@media (max-width: 400px) {
+  .day-card { padding-inline: 18px; }
+  .day-card__time { font-size: 20px; }
+  .day-card__slots li + li::before { margin: 0 10px; }
 }
 @media (max-width: 640px) {
   /* CTA acquisto: pulsanti a tutta larghezza */
