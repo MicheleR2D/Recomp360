@@ -35,20 +35,20 @@ const pathname = Astro.url.pathname;
         >Il Metodo</a>
       </li>
 
-      <!-- Corsi — link semplice -->
-      <li class="nav__item">
-        <a
-          href={`${base}corsi`}
-          class:list={['nav__link', { 'is-active': pathname.includes('/corsi') }]}
-        >Corsi</a>
-      </li>
-
       <!-- Reformer — pagina My Reformer Start -->
       <li class="nav__item">
         <a
           href={`${base}my-reformer-start`}
           class:list={['nav__link', { 'is-active': pathname.includes('/my-reformer-start') }]}
         >Reformer</a>
+      </li>
+
+      <!-- Corsi — link semplice -->
+      <li class="nav__item">
+        <a
+          href={`${base}corsi`}
+          class:list={['nav__link', { 'is-active': pathname.includes('/corsi') }]}
+        >Corsi</a>
       </li>
 
     </ul>
