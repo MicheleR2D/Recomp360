@@ -22,7 +22,7 @@ export default defineConfig({
     sitemap({
       // Escludi le pagine noindex (privacy, grazie) e il 404
       filter: (page) =>
-        !/\/(privacy|grazie)\/?$/.test(page),
+        !/\/(privacy|grazie|grazie-reformer)\/?$/.test(page),
     }),
   ],
 });

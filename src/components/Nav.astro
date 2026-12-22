@@ -476,6 +476,27 @@ const pathname = Astro.url.pathname;
 /* ── Desktop: mostra CTA nav, nascondile su mobile (la barra le sostituisce) ── */
 .nav__cta.contact-trigger,
 .nav__cta.gp-trigger { display: inline-flex; }
+
+/* Il logo non si comprime mai e i pulsanti restano su una riga */
+.nav__logo img { flex-shrink: 0; max-width: none; }
+.nav__cta { white-space: nowrap; }
+/* Larghezze intermedie: 4 voci + 2 pulsanti in una riga sola */
+@media (min-width: 769px) and (max-width: 1420px) {
+  .nav__link { font-size: 16px; letter-spacing: 1px; padding: 8px 9px; }
+  .nav__link.is-active::after { left: 9px; right: 9px; }
+  .nav__cta { font-size: 15px; padding: 11px 16px; }
+  .nav__right { gap: 10px; align-items: stretch; }
+}
+@media (min-width: 769px) and (max-width: 1180px) {
+  .nav__logo img { height: 48px; }
+  .nav__link { font-size: 14px; letter-spacing: .5px; padding: 8px 6px; }
+  .nav__link.is-active::after { left: 6px; right: 6px; }
+  .nav__cta { font-size: 13px; letter-spacing: .5px; padding: 10px 11px; }
+  .nav__right { gap: 8px; }
+}
+@media (min-width: 769px) and (max-width: 880px) {
+  .nav__logo img { height: 38px; }
+}
 @media (max-width: 768px) {
   .nav__cta.contact-trigger,
   .nav__cta.gp-trigger { display: none; }

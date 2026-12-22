@@ -4,6 +4,7 @@ import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 import ContactModal from '../components/ContactModal.astro';
 import GuestPassModal from '../components/GuestPassModal.astro';
+import ReformerModal from '../components/ReformerModal.astro';
 
 const base = import.meta.env.BASE_URL;
 
@@ -86,7 +87,7 @@ const arrow = '<line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 1
       <p class="page-hero__sub m-sub">Il nuovo studio di Pilates Reformer accanto alla palestra, in small class da massimo 7 persone. Acquista una lezione e la seconda è in omaggio, da utilizzare entro 7 giorni.</p>
       <div class="hero__ctas m-ctas">
         <div class="cta-glow-wrap">
-          <button class="btn-primary hero__cta-primary contact-trigger" data-origine="my-reformer-start">
+          <button class="btn-primary hero__cta-primary rf-pay-trigger">
             2 lezioni al prezzo di 1
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" set:html={arrow}></svg>
           </button>
@@ -225,7 +226,7 @@ const arrow = '<line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 1
             </ol>
           </div>
           <div class="cta-glow-wrap start__cta reveal reveal-delay-4">
-            <button class="btn-primary hero__cta-primary start__btn contact-trigger" data-origine="my-reformer-start">
+            <button class="btn-primary hero__cta-primary start__btn rf-pay-trigger">
               2 lezioni al prezzo di 1
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" set:html={arrow}></svg>
             </button>
@@ -307,7 +308,7 @@ const arrow = '<line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 1
             <li class="reveal reveal-delay-4"><span class="check-icon">✓</span> Molle regolate sul tuo profilo</li>
           </ul>
           <div class="cta-glow-wrap offer-btn-wrap reveal reveal-delay-4">
-            <button class="btn-primary offer-btn contact-trigger" data-origine="my-reformer-start">
+            <button class="btn-primary offer-btn rf-pay-trigger">
               2 lezioni al prezzo di 1
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" set:html={arrow}></svg>
             </button>
@@ -338,6 +339,7 @@ const arrow = '<line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 1
   <Footer />
   <ContactModal />
   <GuestPassModal />
+  <ReformerModal />
 </Layout>
 
 <script>
