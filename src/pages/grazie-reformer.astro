@@ -1,0 +1,112 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import ContactModal from '../components/ContactModal.astro';
+import GuestPassModal from '../components/GuestPassModal.astro';
+
+const base = import.meta.env.BASE_URL;
+---
+
+<Layout
+  title="My Reformer Start — Grazie | Recomp360"
+  description="Conferma dell'acquisto My Reformer Start."
+  noindex={true}
+>
+  <Nav />
+
+  <section class="gr-section">
+    <div class="gr-inner">
+      <!-- Stato iniziale neutro: "completato" compare solo dopo la verifica con Stripe -->
+      <div class="gr-icon" id="gr-icon" aria-hidden="true">…</div>
+      <div id="gr-status" aria-live="polite">
+        <h1 class="gr-title" id="gr-title">VERIFICA IN CORSO</h1>
+        <p class="gr-sub" id="gr-sub">Stiamo controllando il tuo pagamento, un attimo.</p>
+      </div>
+      <div class="gr-details" id="gr-details" hidden></div>
+      <a href={`${base}my-reformer-start`} class="btn-primary">Torna a My Reformer Start</a>
+    </div>
+  </section>
+
+  <Footer />
+  <ContactModal />
+  <GuestPassModal />
+</Layout>
+
+<style>
+.gr-section {
+  min-height: 90svh;
+  display: flex; align-items: center; justify-content: center;
+  padding-block: 120px;
+}
+.gr-inner {
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+  width: 100%; max-width: 600px; padding-inline: 24px;
+}
+.gr-icon {
+  width: 80px; height: 80px; margin-bottom: 28px;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--accent-dim); border: 2px solid var(--accent); border-radius: 50%;
+  font-size: 34px; color: var(--accent);
+}
+.gr-title { font-size: clamp(26px, 5vw, 48px); line-height: 1.1; margin-bottom: 20px; }
+.gr-sub { font-size: 18px; line-height: 1.7; color: var(--white); margin: 0 0 32px; }
+.gr-details {
+  width: 100%; margin-bottom: 32px; padding: 20px 28px; text-align: left;
+  background: var(--bg-card); border: 1px solid var(--border); border-radius: 4px;
+  font-size: 17px; line-height: 1.8; color: var(--white); overflow-wrap: anywhere;
+}
+.gr-details[hidden] { display: none; }
+</style>
+
+<script>
+(async function () {
+  const icon = document.getElementById('gr-icon')!;
+  const title = document.getElementById('gr-title')!;
+  const sub = document.getElementById('gr-sub')!;
+  const details = document.getElementById('gr-details')!;
+
+  const show = (i: string, t: string, s: string) => {
+    icon.textContent = i; title.textContent = t; sub.textContent = s;
+  };
+  const showPaid = (d: { nome?: string; cognome?: string; email?: string }) => {
+    show('✓', 'PAGAMENTO COMPLETATO', 'Le tue 2 lezioni Reformer sono confermate. Ti contattiamo a breve per fissare giorno e orario. Ricorda: la lezione in omaggio va utilizzata entro 7 giorni.');
+    details.replaceChildren();
+    // textContent, non innerHTML: i dati arrivano dall'utente
+    for (const [k, v] of [['Nome', `${d.nome ?? ''} ${d.cognome ?? ''}`.trim()], ['Email', d.email ?? '']]) {
+      if (!v) continue;
+      const row = document.createElement('div');
+      const b = document.createElement('strong');
+      b.textContent = `${k}: `;
+      row.append(b, v);
+      details.append(row);
+    }
+    details.hidden = !details.childElementCount;
+  };
+  const showUnknown = () => show('!', 'NON RIUSCIAMO A VERIFICARE', 'Se hai completato il pagamento riceverai la ricevuta via email. In caso di dubbi contattaci e controlliamo noi: non ripetere il pagamento.');
+
+  const id = new URLSearchParams(location.search).get('session_id');
+  if (!id) return show('!', 'NESSUN PAGAMENTO', 'Non risulta nessun acquisto da confermare.');
+
+  // Ricaricando la pagina non si rimanda la notifica d'acquisto
+  const key = `rf-paid-${id}`;
+  try {
+    const saved = sessionStorage.getItem(key);
+    if (saved) return showPaid(JSON.parse(saved));
+  } catch {}
+
+  try {
+    const res = await fetch('/api/reformer-checkout-success', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ session_id: id }),
+    });
+    const data = await res.json();
+    if (!res.ok || !data.ok) return showUnknown();
+    try { sessionStorage.setItem(key, JSON.stringify({ nome: data.nome, cognome: data.cognome, email: data.email })); } catch {}
+    showPaid(data);
+  } catch {
+    showUnknown();
+  }
+})();
+</script>

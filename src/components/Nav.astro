@@ -35,6 +35,14 @@ const pathname = Astro.url.pathname;
         >Il Metodo</a>
       </li>
 
+      <!-- Reformer — pagina My Reformer Start -->
+      <li class="nav__item">
+        <a
+          href={`${base}my-reformer-start`}
+          class:list={['nav__link', { 'is-active': pathname.includes('/my-reformer-start') }]}
+        >Reformer</a>
+      </li>
+
       <!-- Corsi — link semplice -->
       <li class="nav__item">
         <a
@@ -42,7 +50,6 @@ const pathname = Astro.url.pathname;
           class:list={['nav__link', { 'is-active': pathname.includes('/corsi') }]}
         >Corsi</a>
       </li>
-
 
     </ul>
 
@@ -362,6 +369,7 @@ const pathname = Astro.url.pathname;
   .nav__links.is-open .nav__item:nth-child(2)::before { opacity: 1; transform: translateY(0); transition-delay: 0.15s; }
   .nav__links.is-open .nav__item:nth-child(3)::before { opacity: 1; transform: translateY(0); transition-delay: 0.25s; }
   .nav__links.is-open .nav__item:nth-child(4)::before { opacity: 1; transform: translateY(0); transition-delay: 0.35s; }
+  .nav__links.is-open .nav__item:nth-child(5)::before { opacity: 1; transform: translateY(0); transition-delay: 0.45s; }
 
   .nav__link {
     font-family: var(--font-head);
@@ -382,6 +390,7 @@ const pathname = Astro.url.pathname;
   .nav__links.is-open .nav__item:nth-child(2) .nav__link { opacity: 1; transform: translateY(0); transition-delay: 0.17s; }
   .nav__links.is-open .nav__item:nth-child(3) .nav__link { opacity: 1; transform: translateY(0); transition-delay: 0.27s; }
   .nav__links.is-open .nav__item:nth-child(4) .nav__link { opacity: 1; transform: translateY(0); transition-delay: 0.37s; }
+  .nav__links.is-open .nav__item:nth-child(5) .nav__link { opacity: 1; transform: translateY(0); transition-delay: 0.47s; }
 
   /* Linea che si espande dal centro all'hover */
   .nav__link::after {
@@ -397,7 +406,7 @@ const pathname = Astro.url.pathname;
     transition: width 0.35s cubic-bezier(0.16, 1, 0.3, 1);
   }
   .nav__link:hover::after  { width: 56%; }
-  .nav__link.is-active::after { width: 56%; }
+  .nav__link.is-active::after { width: 56%; left: 50%; right: auto; }
 
   .nav__cta { display: none; }
   .nav__burger { display: flex; }
@@ -467,6 +476,27 @@ const pathname = Astro.url.pathname;
 /* ── Desktop: mostra CTA nav, nascondile su mobile (la barra le sostituisce) ── */
 .nav__cta.contact-trigger,
 .nav__cta.gp-trigger { display: inline-flex; }
+
+/* Il logo non si comprime mai e i pulsanti restano su una riga */
+.nav__logo img { flex-shrink: 0; max-width: none; }
+.nav__cta { white-space: nowrap; }
+/* Larghezze intermedie: 4 voci + 2 pulsanti in una riga sola */
+@media (min-width: 769px) and (max-width: 1420px) {
+  .nav__link { font-size: 16px; letter-spacing: 1px; padding: 8px 9px; }
+  .nav__link.is-active::after { left: 9px; right: 9px; }
+  .nav__cta { font-size: 15px; padding: 11px 16px; }
+  .nav__right { gap: 10px; align-items: stretch; }
+}
+@media (min-width: 769px) and (max-width: 1180px) {
+  .nav__logo img { height: 48px; }
+  .nav__link { font-size: 14px; letter-spacing: .5px; padding: 8px 6px; }
+  .nav__link.is-active::after { left: 6px; right: 6px; }
+  .nav__cta { font-size: 13px; letter-spacing: .5px; padding: 10px 11px; }
+  .nav__right { gap: 8px; }
+}
+@media (min-width: 769px) and (max-width: 880px) {
+  .nav__logo img { height: 38px; }
+}
 @media (max-width: 768px) {
   .nav__cta.contact-trigger,
   .nav__cta.gp-trigger { display: none; }

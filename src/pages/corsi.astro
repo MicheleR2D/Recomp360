@@ -9,14 +9,19 @@ const base = import.meta.env.BASE_URL;
 
 const scheduleLabels = ['LUN', 'MAR', 'MER', 'GIO', 'VEN', 'SAB'];
 
-const schedule = [
+// Una cella può contenere una lezione, più lezioni in parallelo (array) o null.
+// Il Reformer si svolge sempre in Sala Reformer (ex Sala Rebalance).
+type Lesson = { name: string; level: number; room?: string; altTime?: string };
+const REF: Lesson = { name: 'REFORMER', level: 2, room: 'Sala Reformer' };
+
+const schedule: { time: string; cells: (Lesson | Lesson[] | null)[] }[] = [
   {
     time: '9:00',
     cells: [
       { name: 'POSTURALE', level: 1 },
-      { name: 'REFORMER', level: 2 },
+      REF,
       { name: 'POSTURALE', level: 1 },
-      { name: 'REFORMER', level: 2 },
+      REF,
       { name: 'POSTURALE', level: 1 },
       null,
     ],
@@ -29,7 +34,7 @@ const schedule = [
       { name: 'PILATES', level: 1 },
       { name: 'INTERVAL TRAINING', level: 3 },
       { name: 'PILATES', level: 1 },
-      { name: 'FUNZIONALE', level: 3, altTime: '10:10' },
+      [REF, { name: 'FUNZIONALE', level: 3, altTime: '10:10' }],
     ],
   },
   {
@@ -38,7 +43,7 @@ const schedule = [
   },
   {
     time: '12:10',
-    cells: [null, null, null, null, null, { name: 'REFORMER', level: 2 }],
+    cells: [null, null, null, null, null, REF],
   },
   {
     time: '13:30',
@@ -56,20 +61,20 @@ const schedule = [
     cells: [
       { name: 'FUNZIONALE', level: 3 },
       { name: 'PILATES', level: 1 },
-      { name: 'FUNZIONALE', level: 3 },
+      [{ name: 'FUNZIONALE', level: 3 }, REF],
       null,
-      { name: 'FUNZIONALE', level: 3 },
+      [{ name: 'INTERVAL TRAINING', level: 3 }, REF],
       null,
     ],
   },
   {
     time: '19:00',
     cells: [
-      { name: 'REFORMER', level: 2, room: 'Sala Rebalance' },
-      { name: 'INTERVAL TRAINING', level: 3 },
-      { name: 'PILATES', level: 1, room: 'Sala Rebalance' },
-      { name: 'REFORMER', level: 2, room: 'Sala Rebalance' },
-      { name: 'PILATES', level: 1, room: 'Sala Rebalance' },
+      REF,
+      [{ name: 'FUNZIONALE', level: 3 }, REF],
+      { name: 'PILATES', level: 1 },
+      REF,
+      { name: 'PILATES', level: 1 },
       null,
     ],
   },
@@ -87,10 +92,10 @@ const schedule = [
   {
     time: '20:00',
     cells: [
-      null,
-      { name: 'REFORMER', level: 2 },
-      null,
-      { name: 'INTERVAL TRAINING', level: 3 },
+      REF,
+      REF,
+      REF,
+      [{ name: 'INTERVAL TRAINING', level: 3 }, REF],
       null,
       null,
     ],
@@ -194,14 +199,17 @@ const classes = [
     desc: 'Pilates su macchinario Reformer: il carrello scorrevole e le molle regolabili guidano ogni movimento per rafforzare il core, migliorare postura e mobilità e tonificare tutto il corpo con la massima precisione.',
     level: 'Tutti i livelli',
     intensity: 2,
+    link: { href: 'my-reformer-start', label: 'Scopri My Reformer Start' },
   },
 ];
 
 // slot per giorno (usato dalla vista mobile a tab)
 const daySlots = scheduleLabels.map((_, dayIdx) =>
-  schedule
-    .filter(row => row.cells[dayIdx] !== null)
-    .map(row => ({ time: row.time, cell: row.cells[dayIdx]! }))
+  schedule.flatMap(row => {
+    const c = row.cells[dayIdx];
+    if (!c) return [];
+    return (Array.isArray(c) ? c : [c]).map(cell => ({ time: row.time, cell }));
+  })
 );
 
 // mappa nome-schedula → dati corso (dopo classes per evitare TDZ)
@@ -317,6 +325,12 @@ const classLookup: Record<string, typeof classes[0]> = {
                 </span>
               </div>
               <p>{c.desc}</p>
+              {(c as any).link && (
+                <a href={`${base}${(c as any).link.href}`} class="class-card__link">
+                  {(c as any).link.label}
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                </a>
+              )}
             </div>
           </div>
         ))}
@@ -584,13 +598,22 @@ video.class-card__photo { background: #000; }
 :global(.media-fs-btn:hover) { background: var(--accent); border-color: var(--accent); }
 .class-card:hover .class-card__photo { transform: scale(1.04); }
 .class-card__body { padding: 24px 28px; flex: 1; }
+.class-card__link {
+  display: inline-flex; align-items: center; gap: 8px;
+  margin-top: 18px;
+  font-size: 14px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase;
+  color: var(--accent); text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: gap .25s ease, border-color .25s ease;
+}
+.class-card__link:hover { gap: 12px; border-color: var(--accent); }
 .class-card__name { color: var(--accent); margin: 0 0 8px; }
 .class-card__intensity {
   display: flex; align-items: center; gap: 8px; margin-bottom: 16px;
 }
 .class-card__intensity-label {
   font-size: 11px; font-weight: 600; letter-spacing: 1.5px;
-  text-transform: uppercase; color: var(--text-muted);
+  text-transform: uppercase; color: var(--white);
 }
 .class-card p { font-size: 17px; color: rgba(255,255,255,0.85); line-height: 1.7; }
 
@@ -658,8 +681,8 @@ video.class-card__photo { background: #000; }
   align-items: center;
 }
 :global(.dot) {
-  width: 6px;
-  height: 6px;
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
   display: inline-block;
   flex-shrink: 0;
@@ -718,7 +741,7 @@ video.class-card__photo { background: #000; }
 .sch-nav__btn:hover { background: var(--accent); color: var(--white); border-color: var(--accent); }
 .sch-nav__btn:disabled { opacity: 0.25; cursor: default; pointer-events: none; }
 .sch-nav__label {
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 800;
   letter-spacing: 3px;
   text-transform: uppercase;
@@ -752,13 +775,13 @@ video.class-card__photo { background: #000; }
 .day-tab {
   flex: 1;
   min-width: 52px;
-  padding: 14px 8px;
+  padding: 16px 8px;
   background: var(--bg-card);
   border: none;
   border-right: 1px solid var(--border);
-  color: var(--text-muted);
+  color: var(--white);
   font-family: var(--font-body);
-  font-size: 12px;
+  font-size: 15px;
   font-weight: 800;
   letter-spacing: 2px;
   text-transform: uppercase;
@@ -784,8 +807,8 @@ video.class-card__photo { background: #000; }
 .day-panel__empty {
   padding: 32px 20px;
   text-align: center;
-  font-size: 13px;
-  color: var(--text-muted);
+  font-size: 16px;
+  color: var(--white);
   font-style: italic;
 }
 
@@ -794,7 +817,7 @@ video.class-card__photo { background: #000; }
   display: flex;
   align-items: center;
   gap: 16px;
-  padding: 16px 20px;
+  padding: 18px 24px;
   border-bottom: 1px solid var(--border);
   background: var(--bg-card);
   transition: background .15s;
@@ -804,8 +827,8 @@ video.class-card__photo { background: #000; }
 
 .day-slot__time {
   flex-shrink: 0;
-  width: 44px;
-  font-size: 12px;
+  width: 62px;
+  font-size: 17px;
   font-weight: 800;
   color: var(--accent);
   letter-spacing: 0.5px;
@@ -819,7 +842,7 @@ video.class-card__photo { background: #000; }
   min-width: 0;
 }
 .day-slot__name {
-  font-size: 13px;
+  font-size: 17px;
   font-weight: 800;
   color: var(--white);
   letter-spacing: 0.5px;
@@ -827,8 +850,8 @@ video.class-card__photo { background: #000; }
   line-height: 1.2;
 }
 .day-slot__room {
-  font-size: 10px;
-  color: var(--text-muted);
+  font-size: 13px;
+  color: var(--white);
   text-transform: uppercase;
   letter-spacing: 0.5px;
 }
@@ -840,6 +863,12 @@ video.class-card__photo { background: #000; }
   flex-shrink: 0;
 }
 .day-slot__chevron { color: var(--text-muted); opacity: 0.5; }
+@media (max-width: 480px) {
+  .day-tab { font-size: 14px; letter-spacing: 1px; }
+  .day-slot { padding: 16px 16px; gap: 12px; }
+  .day-slot__time { width: 52px; font-size: 16px; }
+  .day-slot__name { font-size: 16px; }
+}
 
 /* ── COURSE MODAL ─────────────────────────────────────────────────────────── */
 .course-modal {
@@ -904,7 +933,7 @@ video.class-card__photo { background: #000; }
 }
 .course-modal__intensity-label {
   font-size: 11px; font-weight: 600; letter-spacing: 1.5px;
-  text-transform: uppercase; color: var(--text-muted);
+  text-transform: uppercase; color: var(--white);
 }
 .course-modal__desc {
   font-size: 15px; color: rgba(255,255,255,0.85);
@@ -912,7 +941,7 @@ video.class-card__photo { background: #000; }
 }
 .course-modal__room-wrap {
   display: flex; align-items: center; gap: 8px;
-  font-size: 12px; color: var(--text-muted);
+  font-size: 12px; color: var(--white);
   text-transform: uppercase; letter-spacing: 1px;
 }
 .course-modal__room-tag {
