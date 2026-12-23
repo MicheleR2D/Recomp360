@@ -3,12 +3,12 @@
 //
 // Variabili d'ambiente (impostate su Netlify, mai nel codice):
 //   STRIPE_SECRET_KEY      chiave segreta Stripe (la stessa del Guest Pass)
-//   REFORMER_PRICE_CENTS   prezzo di UNA lezione in centesimi, es. 2500 = €25,00
 //
-// Senza REFORMER_PRICE_CENTS valido il pagamento resta disattivato (503):
-// il prezzo non è mai scritto nel codice.
+// Il prezzo è qui sotto (PRICE_CENTS). Se cambia, aggiornare anche ReformerModal.astro.
 
 import Stripe from 'stripe';
+
+const PRICE_CENTS = 3000; // €30,00 = una lezione; la seconda è in omaggio
 
 const json = (obj, status = 200) =>
   new Response(JSON.stringify(obj), { status, headers: { 'Content-Type': 'application/json' } });
@@ -17,9 +17,8 @@ export default async (req) => {
   if (req.method !== 'POST') return json({ error: 'Method not allowed' }, 405);
 
   const stripeKey = process.env.STRIPE_SECRET_KEY;
-  const price = Number.parseInt(process.env.REFORMER_PRICE_CENTS ?? '', 10);
 
-  if (!stripeKey || !Number.isInteger(price) || price < 100 || price > 100000) {
+  if (!stripeKey) {
     return json({ error: 'Pagamento temporaneamente non disponibile. Contattaci direttamente.' }, 503);
   }
 
@@ -53,7 +52,7 @@ export default async (req) => {
         {
           price_data: {
             currency: 'eur',
-            unit_amount: price,
+            unit_amount: PRICE_CENTS,
             product_data: {
               name: 'My Reformer Start — 2 lezioni al prezzo di 1',
               description: '1 lezione Reformer acquistata + 1 in omaggio, da utilizzare entro 7 giorni.',
